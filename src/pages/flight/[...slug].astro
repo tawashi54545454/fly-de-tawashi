@@ -1,22 +1,21 @@
 ---
 import BlogPost from "../../layouts/BlogPost.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blogs");
+  return posts
+    .filter((post) => post.data.category?.id === "flight")
+    .map((post) => ({
+      params: { slug: post.data.slug },
+      props: post,
+    }));
+}
 
 const post = Astro.props;
 
-// microCMS呼び出し
-import { getBlogs } from '../../libs/microcms';
-
-export async function getStaticPaths() {
-  const data = await getBlogs({ limit: 100 });
-  const posts = data.contents.filter((post) => post.category?.id == 'flight');
-  return posts.map((post) => ({
-    params: { slug: post.slug },
-    props: post,
-  }));
-}
-
 ---
 
-<BlogPost {...post}>
-  <Fragment set:html={post.content} />
+<BlogPost {...post.data}>
+  <Fragment set:html={post.data.content} />
 </BlogPost>

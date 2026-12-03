@@ -3,12 +3,14 @@ import {Card, Typo, Link} from '../libs/solidjs'
 import {GLOBAL_STYLE} from "../consts";
 import {ImageInCard} from "./ImageInCard";
 
-import type { Blogs } from '../libs/microcms';
-
-interface Props extends Blogs {
+interface Props {
+  slug: string;
+  title: string;
+  description?: string;
+  eyecatch?: { url: string };
   directory?: string;
 }
-const {slug, eyecatch, title, publishedAt, description, directory} = Astro.props
+const {slug, eyecatch, title, description, directory} = Astro.props
 
 // interface Props {
 //     slug: string

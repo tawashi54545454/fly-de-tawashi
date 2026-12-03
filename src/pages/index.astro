@@ -6,12 +6,11 @@ import { SITE_TITLE, AUTHOR, SITE_DESCRIPTION, GLOBAL_STYLE, BIO, AVATAR_SRC} fr
 import TwitterIcon from "../components/icons/SkillIconsTwitter.astro";
 import { Card, Typo } from "../libs/solidjs";
 import PostCard from "../components/PostCard.astro";
+import { getCollection } from "astro:content";
 
-// microCMS呼び出し
-import { getBlogs } from '../libs/microcms';
-
-const data = await getBlogs({ limit: 100 });
-const posts = data.contents.filter((post) => post.category?.id == 'toppage');
+const posts = (await getCollection("blogs"))
+  .filter((post) => post.data.category?.id === "toppage")
+  .sort((a, b) => Date.parse(b.data.publishedAt) - Date.parse(a.data.publishedAt));
 
 ---
 
@@ -33,7 +32,7 @@ const posts = data.contents.filter((post) => post.category?.id == 'toppage');
       <section id="pinned-container">
         {
           posts.map((post) => (
-            <PostCard {...post} slug={post.slug} directory="." />
+            <PostCard {...post.data} directory="." />
           ))
         }
       </section>

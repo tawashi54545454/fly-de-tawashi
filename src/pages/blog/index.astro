@@ -4,12 +4,11 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
 import PostCard from "../../components/PostCard.astro";
+import { getCollection } from "astro:content";
 
-// microCMS呼び出し
-import { getBlogs } from '../../libs/microcms';
-
-const data = await getBlogs({ limit: 100 });
-const posts = data.contents.filter((post) => post.category?.id == 'blog');
+const posts = (await getCollection("blogs"))
+  .filter((post) => post.data.category?.id === "blog")
+  .sort((a, b) => Date.parse(b.data.publishedAt) - Date.parse(a.data.publishedAt));
 
 ---
 
@@ -25,9 +24,8 @@ const posts = data.contents.filter((post) => post.category?.id == 'blog');
         {
           posts.map((post) => (
             <PostCard
-              {...post}
-              slug={post.slug}
-              directory={post.category?.id}
+              {...post.data}
+              directory={post.data.category?.id}
             />
           ))
         }
